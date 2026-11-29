@@ -26,22 +26,18 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-
-  // Vérification de la session
   const [checkingAuth, setCheckingAuth] = useState(true);
 
-  // Vérifier si l'utilisateur est déjà connecté
+  // Vérifier la session existante
   useEffect(() => {
     const checkLogin = async () => {
       try {
         const token = await SecureStore.getItemAsync('userToken');
 
-        // Aucun token : afficher Login
         if (!token) {
           return;
         }
 
-        // Vérifier le token auprès du Backend
         const response = await fetch(
           `${API_URL}/users/me`,
           {
@@ -53,12 +49,10 @@ export default function LoginScreen() {
         );
 
         if (response.ok) {
-          // Token valide : ouvrir Dashboard
           router.replace('/dashboard');
           return;
         }
 
-        // Token invalide ou expiré
         if (
           response.status === 401 ||
           response.status === 403
@@ -68,9 +62,6 @@ export default function LoginScreen() {
 
       } catch (error) {
         console.log('Erreur vérification session:', error);
-
-        // En cas de problème réseau, on conserve le token.
-        // L'utilisateur pourra réessayer sa connexion.
       } finally {
         setCheckingAuth(false);
       }
@@ -124,7 +115,6 @@ export default function LoginScreen() {
         return;
       }
 
-      // Sauvegarder le token pour garder la session
       await SecureStore.setItemAsync(
         'userToken',
         data.token
@@ -145,7 +135,7 @@ export default function LoginScreen() {
     }
   };
 
-  // Écran de chargement pendant la vérification
+  // Écran de chargement
   if (checkingAuth) {
     return (
       <View style={styles.loadingScreen}>
@@ -290,6 +280,18 @@ export default function LoginScreen() {
             </TouchableOpacity>
           </View>
 
+          {/* FORGOT PASSWORD */}
+          <TouchableOpacity
+            style={styles.forgotPasswordContainer}
+            onPress={() => router.push('/forgot-password')}
+            disabled={loading}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.forgotPasswordText}>
+              Mot de passe oublié ?
+            </Text>
+          </TouchableOpacity>
+
           {/* LOGIN BUTTON */}
           <TouchableOpacity
             style={[
@@ -334,6 +336,7 @@ export default function LoginScreen() {
             </Text>
           </TouchableOpacity>
 
+          {/* FOOTER */}
           <View style={styles.footerContainer}>
             <Text style={styles.footer}>
               SPORTTRACK © 2026
@@ -558,6 +561,21 @@ const styles = StyleSheet.create({
     color: '#2864F0',
     fontSize: 11,
     fontWeight: 'bold',
+  },
+
+  // FORGOT PASSWORD
+
+  forgotPasswordContainer: {
+    alignSelf: 'flex-end',
+    marginTop: -10,
+    marginBottom: 18,
+    paddingVertical: 5,
+  },
+
+  forgotPasswordText: {
+    color: '#2864F0',
+    fontSize: 12,
+    fontWeight: '800',
   },
 
   // BUTTONS

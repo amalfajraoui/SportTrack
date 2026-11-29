@@ -2,39 +2,51 @@
 const express = require('express');
 const router = express.Router();
 
-const pool = require('../config/database');
+const userController = require('../controllers/userController');
 const authenticateToken = require('../middlewares/authMiddleware');
+const uploadProfile = require('../middlewares/profileUploadMiddleware');
 
-// Route protégée : profil utilisateur
-router.get('/me', authenticateToken, async (req, res) => {
-    try {
-        const result = await pool.query(
-            `SELECT id, full_name, email, created_at
-             FROM users
-             WHERE id = $1`,
-            [req.user.id]
-        );
+// Afficher le profil
+router.get(
+    '/me',
+    authenticateToken,
+    userController.getProfile
+);
 
-        if (result.rows.length === 0) {
-            return res.status(404).json({
-                success: false,
-                message: 'Utilisateur introuvable'
-            });
-        }
+// Modifier le nom et la photo
+router.put(
+    '/me',
+    authenticateToken,
+    uploadProfile.single('photo'),
+    userController.updateProfile
+);
 
-        return res.status(200).json({
-            success: true,
-            user: result.rows[0]
-        });
+// Demander le changement d'email
+router.post(
+    '/email-change/request',
+    authenticateToken,
+    userController.requestEmailChange
+);
 
-    } catch (error) {
-        console.error('Profile error:', error.message);
+// Vérifier le nouveau email
+router.post(
+    '/email-change/verify',
+    authenticateToken,
+    userController.verifyEmailChange
+);
 
-        return res.status(500).json({
-            success: false,
-            message: 'Erreur serveur'
-        });
-    }
-});
+// Changer le mot de passe
+router.put(
+    '/password',
+    authenticateToken,
+    userController.changePassword
+);
+
+// Supprimer le compte
+router.delete(
+    '/me',
+    authenticateToken,
+    userController.deleteAccount
+);
 
 module.exports = router;
