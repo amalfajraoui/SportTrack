@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+*.log
+
+# Coverage
+coverage/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Uploads
+backend/uploads/*
+!backend/uploads/activities/
+backend/uploads/activities/*
+!backend/uploads/activities/.gitkeep
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
