@@ -14,7 +14,7 @@ import { router, useFocusEffect } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle } from 'react-native-svg';
 
-const API_URL = 'http://192.168.0.166:5001/api';
+const API_URL = 'http://10.76.3.93:5001/api';
 
 type Activity = {
   id: number;

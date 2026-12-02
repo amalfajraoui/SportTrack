@@ -31,3 +31,6 @@ Thumbs.db
 
 # IDE
 .vscode/
+
+sporttrack_backup_before_profile.sql
+backend/check_users.sql

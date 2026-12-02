@@ -22,8 +22,8 @@ import { StatusBar } from 'expo-status-bar';
 import { File } from 'expo-file-system';
 import { fetch as expoFetch } from 'expo/fetch';
 
-const API_URL = 'http://192.168.0.166:5001/api';
-const SERVER_URL = 'http://192.168.0.166:5001';
+const API_URL = 'http://10.76.3.93:5001/api';
+const SERVER_URL = 'http://10.76.3.93:5001';
 
 type Activity = {
   id: number;

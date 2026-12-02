@@ -17,7 +17,7 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 
-const API_URL = 'http://192.168.0.166:5001/api';
+const API_URL = 'http://10.76.3.93:5001/api';
 
 type Step = 'email' | 'code' | 'password';
 

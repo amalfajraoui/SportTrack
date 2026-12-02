@@ -49,7 +49,7 @@ export default function RegisterScreen() {
       setLoading(true);
 
       const response = await fetch(
-        'http://192.168.0.166:5001/api/auth/register',
+        'http://10.76.3.93:5001/api/auth/register',
         {
           method: 'POST',
           headers: {

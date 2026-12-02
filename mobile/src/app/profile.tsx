@@ -23,8 +23,8 @@ import { router } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
 import * as ImagePicker from 'expo-image-picker';
 
-const API_URL = 'http://192.168.0.166:5001/api';
-const SERVER_URL = 'http://192.168.0.166:5001';
+const API_URL = 'http://10.76.3.93:5001/api';
+const SERVER_URL = 'http://10.76.3.93:5001';
 
 type ModalMode = 'email' | 'verify' | 'password' | 'delete' | null;
 
